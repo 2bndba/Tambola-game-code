@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tambola Caller — Offline (Dice Pips, Fire Blast)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>2BN CRPF TAMBOLA</h1>
+    <div class="controls-top">
+      <button id="callBtn">Call Next (Space)</button>
+      <button id="autoBtn">Start Auto</button>
+      <label>Interval:
+        <input id="autoInterval" type="number" min="1" value="5">s
+      </label>
+      <button id="resetBtn">Reset</button>
+      <button id="exportBtn">Export Log</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="left">
+      <div id="roller" class="roller">
+        <!-- Fire GIF background can be replaced by uploading fire.gif or using the uploader below -->
+        <div class="dice-scene" id="diceScene" aria-hidden="true">
+          <div class="dice-cube" id="diceCube" role="img" aria-label="Rolling cube with pips">
+            <div class="face face-front" id="faceFront">
+              <div class="pips-grid pips-1"><span class="pip c5"></span></div>
+            </div>
+            <div class="face face-back" id="faceBack">
+              <div class="pips-grid pips-6"><span class="pip c1"></span><span class="pip c2"></span><span class="pip c3"></span><span class="pip c4"></span><span class="pip c5"></span><span class="pip c6"></span></div>
+            </div>
+            <div class="face face-right" id="faceRight">
+              <div class="pips-grid pips-3"><span class="pip c1"></span><span class="pip c5"></span><span class="pip c6"></span></div>
+            </div>
+            <div class="face face-left" id="faceLeft">
+              <div class="pips-grid pips-4"><span class="pip c1"></span><span class="pip c2"></span><span class="pip c4"></span><span class="pip c5"></span></div>
+            </div>
+            <div class="face face-top" id="faceTop">
+              <div class="pips-grid pips-2"><span class="pip c1"></span><span class="pip c6"></span></div>
+            </div>
+            <div class="face face-bottom" id="faceBottom">
+              <div class="pips-grid pips-5"><span class="pip c1"></span><span class="pip c2"></span><span class="pip c3"></span><span class="pip c4"></span><span class="pip c5"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- fallback large number is hidden during dice & blast; number revealed via blast overlay -->
+        <div id="rollerNumber" class="roller-number visually-hidden">—</div>
+
+        <!-- Blast overlay: shows the final drawn number with blast & particles -->
+        <div id="blastOverlay" class="blast-overlay visually-hidden" aria-hidden="true">
+          <div class="blast-fire" id="blastFire"></div>
+          <div class="blast-number" id="blastNumber">00</div>
+          <div class="particles" id="particles"></div>
+        </div>
+      </div>
+
+      <div class="announce">
+        <label><input type="checkbox" id="announceChk" checked> Announce with voice</label>
+        <label><input type="checkbox" id="beepChk" checked> Small settle beep</label>
+      </div>
+
+      <div class="audio-controls">
+        <label>Upload Roll Sound:
+          <input type="file" id="rollSoundFile" accept="audio/*">
+        </label>
+        <label><input type="checkbox" id="useUploadedSound"> Use Uploaded Roll Sound</label>
+        <label>Upload Fire GIF:
+          <input type="file" id="fireGifFile" accept="image/gif,image/*">
+        </label>
+        <button id="useDefaultFireBtn">Use Default/No Fire</button>
+      </div>
+
+      <div class="size-control">
+        <label for="numberSizeSlider">Blast number size:
+          <input id="numberSizeSlider" type="range" min="40" max="160" step="2" value="90">
+          <span id="numberSizeValue">90px</span>
+        </label>
+        <div class="size-hint">Adjust how large the revealed number appears during blast.</div>
+      </div>
+
+      <div class="status">
+        <div>Called: <span id="calledCount">0</span>/90</div>
+        <div>Remaining: <span id="remainingCount">90</span></div>
+      </div>
+
+      <div class="history">
+        <h3>Called History</h3>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </section>
+
+    <section class="right">
+      <h3>Numbers Board (1–90)</h3>
+      <div id="board" class="board"></div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Save files locally and open index.html in a modern browser. Put a fire.gif in the folder to use it, or upload one using the control above.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
